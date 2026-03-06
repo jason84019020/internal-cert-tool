@@ -1,0 +1,12 @@
+services:
+  openssl:
+    image: alpine/openssl:latest
+    working_dir: /app
+    user: "${UID}:${GID}"
+    volumes:
+      - ./certs:/app/certs
+      - ./openssl-root.conf:/app/openssl-root.conf:ro
+      - ./openssl-server.conf:/app/openssl-server.conf:ro
+      - ./generate-certs.sh:/app/generate-certs.sh
+    entrypoint: ""
+    command: ["/bin/sh", "/app/generate-certs.sh"]
