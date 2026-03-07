@@ -64,20 +64,6 @@ services:
 docker compose run --rm openssl
 ```
 
-### 4. 💻 Windows 客戶端安裝步驟
-
-為了消除瀏覽器 HTTPS 警告並解鎖 Vaultwarden 加密功能 或 noVNC 剪貼簿同步：
-
-1. 開啟憑證：連按兩下 certs/root-ca.crt。
-
-2. 開始安裝：點擊 安裝憑證 -> 選擇 本機電腦。
-
-3. 關鍵儲存層：手動選擇 「將所有憑證放入以下的儲存層」。
-
-4. 選取位置：瀏覽並選取 「受信任的根憑證授權單位」。
-
-5. 完成：重啟瀏覽器（Chrome/Edge）即可看到綠色安全鎖頭。
-
 ---
 
 ## ⚠️ 檔案權限說明 (重要)
@@ -90,3 +76,19 @@ docker compose run --rm openssl
 # 將 certs 目錄下的檔案擁有者改為目前登入的使用者
 sudo chown -R $USER:$USER ./certs
 ```
+
+---
+
+## 💻 Windows 客戶端安裝步驟
+
+為了消除瀏覽器 HTTPS 警告並解鎖 Vaultwarden 加密功能 或 noVNC 剪貼簿同步：
+
+1. 開啟憑證：連按兩下 certs/root-ca.crt。
+
+2. 開始安裝：點擊 安裝憑證 -> 選擇 本機電腦。
+
+3. 關鍵儲存層：手動選擇 「將所有憑證放入以下的儲存層」。
+
+4. 選取位置：瀏覽並選取 「受信任的根憑證授權單位」。
+
+5. 完成：重啟瀏覽器（Chrome/Edge）即可看到綠色安全鎖頭。
