@@ -47,7 +47,6 @@ services:
   openssl:
     image: alpine/openssl:latest
     working_dir: /app
-    user: "${UID}:${GID}"
     volumes:
       - ./certs:/app/certs
       - ./openssl-root.conf:/app/openssl-root.conf:ro
@@ -57,14 +56,15 @@ services:
     command: ["/bin/sh", "/app/generate-certs.sh"]
 ```
 
-執行生成指令：
-執行後系統會自動抓取當前使用者的 UID/GID 確保權限正確，且執行完畢後會 自動銷毀容器：
+### 3. 執行生成指令
+
+請開啟終端機執行，完成後會自動銷毀容器：
 
 ```shell
-UID=$(id -u) GID=$(id -g) docker compose run --rm openssl
+docker compose run --rm openssl
 ```
 
-### 3. 💻 Windows 客戶端安裝步驟
+### 4. 💻 Windows 客戶端安裝步驟
 
 為了消除瀏覽器 HTTPS 警告並解鎖 Vaultwarden 加密功能 或 noVNC 剪貼簿同步：
 
@@ -77,3 +77,16 @@ UID=$(id -u) GID=$(id -g) docker compose run --rm openssl
 4. 選取位置：瀏覽並選取 「受信任的根憑證授權單位」。
 
 5. 完成：重啟瀏覽器（Chrome/Edge）即可看到綠色安全鎖頭。
+
+---
+
+## ⚠️ 檔案權限說明 (重要)
+
+由於 Docker 預設以 root 身分執行，產出的檔案（如 privkey.pem）擁有者可能會變更為 root。
+
+若您在 Nginx 或其他服務中遇到 "Permission denied" 錯誤，或在主機上無法編輯檔案，請在產出後執行以下指令將擁有者改回當前使用者：
+
+```Bash
+# 將 certs 目錄下的檔案擁有者改為目前登入的使用者
+sudo chown -R $USER:$USER ./certs
+```
